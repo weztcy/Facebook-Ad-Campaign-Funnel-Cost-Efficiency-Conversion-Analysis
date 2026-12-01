@@ -45,7 +45,7 @@ All analytical stages trace back to a single ad-level CSV export covering 14 con
 | Programming & ETL | Python (`pandas`, `numpy`) | Raw data profiling, two-column schema realignment, date standardization, and feature engineering |
 | Statistical Testing | SciPy (`scipy.stats`) | Non-parametric hypothesis testing (`Mann-Whitney U`, `Kruskal-Wallis H`) and correlation analysis (`Pearson`, `Spearman`) |
 | BI & Dashboarding | Microsoft Excel (COM Automation) | Native Excel Table (`tbl_ads`), 7 PivotTables with Calculated Fields, 4 Slicers, combo charts, and conditional formatting |
-| Build Automation | PowerShell & Windows WinRT PDF | End-to-end workbook generation (`02_build_excel_dashboard.ps1`) and `2800 × 1980` px A3 landscape PNG rendering |
+| Build Automation | PowerShell & Windows WinRT PDF | End-to-end workbook generation and `2800 × 1980` px A3 landscape PNG rendering |
 | Executive Storytelling | Canva | 15-slide dark-mode executive presentation exported to `.pptx`, `.pdf`, and `.webp` |
 
 ## Analytical Workflow
@@ -83,7 +83,7 @@ Structural profiling revealed that rows `762–1,143` (`382` records, `ad_id 112
 
 ## Data Transformation & Preparation
 
-To support dynamic aggregation without ratio-averaging distortion, [01_prepare_and_analyze.py](script/01_prepare_and_analyze.py) and [02_build_excel_dashboard.ps1](script/02_build_excel_dashboard.ps1) construct analytical segmentation attributes, native Excel formulas (`W:AC` in `tbl_ads`), and 7 PivotTable Calculated Fields on a shared `PivotCache` in `Model_Pivot`.
+To support dynamic aggregation without ratio-averaging distortion, [01_prepare_and_analyze.py](script/01_prepare_and_analyze.py) and the Microsoft Excel data model construct analytical segmentation attributes, native Excel formulas (`W:AC` in `tbl_ads`), and 7 PivotTable Calculated Fields on a shared `PivotCache` in `Model_Pivot`.
 
 | Transformation Artifact | Scope / Logic | Analytical Purpose |
 | :--- | :--- | :--- |
@@ -146,7 +146,7 @@ Key fields from [data_cleaned.csv](dataset/data_cleaned.csv) and [data_transform
 
 ## Dashboard
 
-The interactive executive dashboard provides marketing leadership and performance media buyers with single-screen visibility into full-funnel conversion efficiency, campaign and demographic disparities, spend-tier diminishing returns, and zero-approved budget waste. Built programmatically in **Microsoft Excel** via COM automation ([02_build_excel_dashboard.ps1](script/02_build_excel_dashboard.ps1)), the workbook binds all visual components to a shared PivotCache over Excel Table `tbl_ads`.
+The interactive executive dashboard provides marketing leadership and performance media buyers with single-screen visibility into full-funnel conversion efficiency, campaign and demographic disparities, spend-tier diminishing returns, and zero-approved budget waste. Built in **Microsoft Excel**, the workbook binds all visual components to a shared PivotCache over Excel Table `tbl_ads`.
 
 ![Facebook Ad Campaign Funnel Interactive Excel Dashboard](dashboard/exports/dashboard_excel_full-page.png)
 
@@ -170,7 +170,6 @@ Rendered at `2800 × 1980` px in an A3 landscape dark-mode layout (`#0B1120` can
 **Deliverable & Access Links:**
 - **Dashboard Source Workbook:** [Facebook_Ad_Campaign_Funnel_Dashboard.xlsx](dashboard/excel/Facebook_Ad_Campaign_Funnel_Dashboard.xlsx)
 - **Full-Page Dashboard Export:** [dashboard_excel_full-page.png](dashboard/exports/dashboard_excel_full-page.png)
-- **Dashboard Automation Script:** [02_build_excel_dashboard.ps1](script/02_build_excel_dashboard.ps1)
 
 ## Data Visualizations
 
@@ -304,7 +303,7 @@ The executive presentation synthesizes the entire 10-stage analytical audit, sta
 
 ## Reproducibility & Execution
 
-Both the Python data-preparation/statistical pipeline and the PowerShell Excel COM dashboard builder can be reproduced locally from the repository root on Windows with Python and Microsoft Excel installed.
+The Python data-preparation and statistical pipeline can be reproduced locally from the repository root with Python installed, and the interactive dashboard can be explored directly in Microsoft Excel.
 
 1. **Clone the repository and navigate to the project root:**
    ```bash
@@ -320,11 +319,7 @@ Both the Python data-preparation/statistical pipeline and the PowerShell Excel C
    python script/01_prepare_and_analyze.py
    ```
    This regenerates `dataset/data_cleaned.csv`, `dataset/data_transformed.csv`, and `script/analysis_metrics.json` while leaving `dataset/data.csv` untouched.
-4. **Rebuild the Excel workbook and high-resolution dashboard PNG (Windows + Microsoft Excel required):**
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File script/02_build_excel_dashboard.ps1
-   ```
-5. **Inspect the interactive deliverables:** Open [Facebook_Ad_Campaign_Funnel_Dashboard.xlsx](dashboard/excel/Facebook_Ad_Campaign_Funnel_Dashboard.xlsx) in Microsoft Excel to test the four synchronized Slicers on the `Dashboard` sheet, or review the 10-stage documentation in [reports/](reports/).
+4. **Inspect the interactive deliverables:** Open [Facebook_Ad_Campaign_Funnel_Dashboard.xlsx](dashboard/excel/Facebook_Ad_Campaign_Funnel_Dashboard.xlsx) in Microsoft Excel to test the four synchronized Slicers on the `Dashboard` sheet, or review the 10-stage documentation in [reports/](reports/).
 
 ## Contributing
 

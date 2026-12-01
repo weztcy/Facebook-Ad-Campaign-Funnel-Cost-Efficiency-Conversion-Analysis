@@ -343,10 +343,6 @@
       "format": "PY"
     },
     {
-      "name": "02_build_excel_dashboard.ps1",
-      "format": "PS1"
-    },
-    {
       "name": "analysis_metrics.json",
       "format": "JSON"
     },
