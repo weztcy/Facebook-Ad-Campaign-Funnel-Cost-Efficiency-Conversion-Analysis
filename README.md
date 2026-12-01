@@ -50,7 +50,7 @@ All analytical stages trace back to a single ad-level CSV export covering 14 con
 
 ## Analytical Workflow
 
-The project follows the standardized 10-stage Data Analytics lifecycle. Each stage is documented in its dedicated Markdown report under `reports/` and cross-verified against [analysis_metrics.json](script/analysis_metrics.json).
+The project follows the standardized 10-stage Data Analytics lifecycle. Each stage is documented in its dedicated Markdown report under `reports/` and cross-verified against [analysis_metrics.json](scripts/analysis_metrics.json).
 
 | No. | Workflow | Status | Documentation |
 | :-: | :--- | :--- | :--- |
@@ -67,7 +67,7 @@ The project follows the standardized 10-stage Data Analytics lifecycle. Each sta
 
 ## Data Cleaning
 
-Structural profiling revealed that rows `762–1,143` (`382` records, `ad_id 1121594–1314415`) lacked `campaign_id` and `fb_campaign_id` in the raw CSV export, shifting all subsequent 10 fields two columns to the left and leaving `total_conversion` and `approved_conversion` as `NaN`. Rather than dropping these records—which held `$39,084.99` (`66.58%`) of total ad spend and `494` (`45.78%`) of approved conversions—[01_prepare_and_analyze.py](script/01_prepare_and_analyze.py) realigned every shifted field and preserved raw values with zero record loss.
+Structural profiling revealed that rows `762–1,143` (`382` records, `ad_id 1121594–1314415`) lacked `campaign_id` and `fb_campaign_id` in the raw CSV export, shifting all subsequent 10 fields two columns to the left and leaving `total_conversion` and `approved_conversion` as `NaN`. Rather than dropping these records—which held `$39,084.99` (`66.58%`) of total ad spend and `494` (`45.78%`) of approved conversions—[01_prepare_and_analyze.py](scripts/01_prepare_and_analyze.py) realigned every shifted field and preserved raw values with zero record loss.
 
 | Quality Dimension | Before Cleaning (`data.csv`) | After Cleaning (`data_cleaned.csv`) | Action Taken |
 | :--- | ---: | ---: | :--- |
@@ -83,7 +83,7 @@ Structural profiling revealed that rows `762–1,143` (`382` records, `ad_id 112
 
 ## Data Transformation & Preparation
 
-To support dynamic aggregation without ratio-averaging distortion, [01_prepare_and_analyze.py](script/01_prepare_and_analyze.py) and the Microsoft Excel data model construct analytical segmentation attributes, native Excel formulas (`W:AC` in `tbl_ads`), and 7 PivotTable Calculated Fields on a shared `PivotCache` in `Model_Pivot`.
+To support dynamic aggregation without ratio-averaging distortion, [01_prepare_and_analyze.py](scripts/01_prepare_and_analyze.py) and the Microsoft Excel data model construct analytical segmentation attributes, native Excel formulas (`W:AC` in `tbl_ads`), and 7 PivotTable Calculated Fields on a shared `PivotCache` in `Model_Pivot`.
 
 | Transformation Artifact | Scope / Logic | Analytical Purpose |
 | :--- | :--- | :--- |
@@ -111,7 +111,7 @@ Because all funnel metrics exhibit strong right-skewness (skewness `2.71–5.10`
 | **Spearman Rank ($\rho$)** | `clicks` vs. `spent` / `spent` vs. `approved_conversion` | $\rho = 0.9980$ / $0.4080$ | — | Near-deterministic CPC billing (`0.9980`), but weak monotonic conversion scaling (`0.4080`) |
 
 ```python
-# Excerpt from script/01_prepare_and_analyze.py
+# Excerpt from scripts/01_prepare_and_analyze.py
 m_ctr = df_trans.loc[(df_trans["gender"] == "M") & (df_trans["impressions"] > 0), "ctr"].dropna()
 f_ctr = df_trans.loc[(df_trans["gender"] == "F") & (df_trans["impressions"] > 0), "ctr"].dropna()
 u_ctr = stats.mannwhitneyu(m_ctr, f_ctr, alternative="two-sided")
@@ -297,8 +297,8 @@ Aggregate campaign performance shows strong downstream optimization headroom: el
 The executive presentation synthesizes the entire 10-stage analytical audit, statistical validation, Excel dashboard architecture, and prioritized roadmap into a cohesive **15-slide dark-mode deck** (`1920 × 1080` px) created in Canva and exported in both PowerPoint and PDF deliverables.
 
 - **Deck Coverage:** Executive Summary, Business Problem & 5 Analytical Questions, Dataset Scope & Limitations, 382-Row Schema Recovery, 10-Step Methodology, Macro Funnel Cascade, Campaign & Demographic Paradox Findings, Spend Tier & Interest Diagnostics, Metric Shift Implications, P1/P2 Action Plan, and Technical Statistical Appendix.
-- **PowerPoint Presentation:** [Facebook Ad Campaign Funnel, Cost Efficiency & Conversion Analysis.pptx](Facebook%20Ad%20Campaign%20Funnel%2C%20Cost%20Efficiency%20%26%20Conversion%20Analysis.pptx)
-- **PDF Presentation:** [Facebook Ad Campaign Funnel, Cost Efficiency & Conversion Analysis.pdf](Facebook%20Ad%20Campaign%20Funnel%2C%20Cost%20Efficiency%20%26%20Conversion%20Analysis.pdf)
+- **PowerPoint Presentation:** [Facebook Ad Campaign Funnel, Cost Efficiency & Conversion Analysis.pptx](presentation/Facebook%20Ad%20Campaign%20Funnel%2C%20Cost%20Efficiency%20%26%20Conversion%20Analysis.pptx)
+- **PDF Presentation:** [Facebook Ad Campaign Funnel, Cost Efficiency & Conversion Analysis.pdf](presentation/Facebook%20Ad%20Campaign%20Funnel%2C%20Cost%20Efficiency%20%26%20Conversion%20Analysis.pdf)
 - **Canva Interactive Links:** [View Presentation](https://www.canva.com/d/BKyMHOCzmXRNAc-) | [Edit Design in Canva](https://www.canva.com/d/xos_pnjjGTZuYSo)
 
 ## Reproducibility & Execution
@@ -316,9 +316,9 @@ The Python data-preparation and statistical pipeline can be reproduced locally f
    ```
 3. **Run the Python profiling, cleaning, transformation, and statistical testing script:**
    ```bash
-   python script/01_prepare_and_analyze.py
+   python scripts/01_prepare_and_analyze.py
    ```
-   This regenerates `dataset/data_cleaned.csv`, `dataset/data_transformed.csv`, and `script/analysis_metrics.json` while leaving `dataset/data.csv` untouched.
+   This regenerates `dataset/data_cleaned.csv`, `dataset/data_transformed.csv`, and `scripts/analysis_metrics.json` while leaving `dataset/data.csv` untouched.
 4. **Inspect the interactive deliverables:** Open [Facebook_Ad_Campaign_Funnel_Dashboard.xlsx](dashboard/excel/Facebook_Ad_Campaign_Funnel_Dashboard.xlsx) in Microsoft Excel to test the four synchronized Slicers on the `Dashboard` sheet, or review the 10-stage documentation in [reports/](reports/).
 
 ## Contributing
@@ -328,7 +328,7 @@ Contributions that enhance data validation checks, extend statistical attributio
 1. Fork the repository.
 2. Create a feature branch for your proposed change.
 3. Implement your updates while keeping raw dataset files unmodified.
-4. Validate Python outputs (`script/01_prepare_and_analyze.py`) and Excel recalculation consistency.
+4. Validate Python outputs (`scripts/01_prepare_and_analyze.py`) and Excel recalculation consistency.
 5. Commit and push your branch with clear commit messages.
 6. Open a pull request detailing the motivation, changes, and verification results.
 
